@@ -57,8 +57,11 @@ export default function TopConcepts({ ideas, onFocusOnMatrix }) {
   };
 
   return (
-    <section id="konsep" className="scroll-mt-24 border-t border-[#E5DDD0] py-12 sm:py-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section
+      id="konsep"
+      className="scroll-mt-28 border-t border-[#E5DDD0] py-10 sm:py-14 lg:scroll-mt-24 lg:py-16"
+    >
+      <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
         {/* Heading */}
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
@@ -326,19 +329,19 @@ export default function TopConcepts({ ideas, onFocusOnMatrix }) {
                 })}
               </div>
 
-              {/* Quick Sambal + Pickup Slot */}
-              <div className="mt-3 grid grid-cols-2 gap-2">
+              {/* Quick Sambal + Pickup Slot (stacked cleanly on phones, 2-col on sm+) */}
+              <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-2">
                 <div>
                   <p className="mb-1 text-[10px] font-bold text-[#78716C]">
                     Level Sambal
                   </p>
-                  <div className="flex gap-1">
+                  <div className="grid grid-cols-3 gap-1.5">
                     {['Biasa', 'Sedang', 'Pedas'].map((lvl) => (
                       <button
                         key={lvl}
                         type="button"
                         onClick={() => setSambalLevel(lvl)}
-                        className={`flex-1 rounded-lg py-1 text-[10px] font-bold transition ${
+                        className={`rounded-lg py-1.5 text-[11px] font-bold transition sm:py-1 sm:text-[10px] ${
                           sambalLevel === lvl
                             ? 'bg-[#1C1917] text-white'
                             : 'border border-[#E2D8C8] bg-white text-[#57534E]'
@@ -354,13 +357,13 @@ export default function TopConcepts({ ideas, onFocusOnMatrix }) {
                     <Clock className="h-3 w-3" />
                     Jam Ambil
                   </p>
-                  <div className="flex gap-1">
+                  <div className="grid grid-cols-3 gap-1.5">
                     {PICKUP_SLOTS.map((slot) => (
                       <button
                         key={slot}
                         type="button"
                         onClick={() => setSelectedSlot(slot)}
-                        className={`flex-1 rounded-lg py-1 font-mono text-[10px] font-bold transition ${
+                        className={`rounded-lg py-1.5 font-mono text-[11px] font-bold transition sm:py-1 sm:text-[10px] ${
                           selectedSlot === slot
                             ? 'bg-[#D94826] text-white'
                             : 'border border-[#E2D8C8] bg-white text-[#57534E]'

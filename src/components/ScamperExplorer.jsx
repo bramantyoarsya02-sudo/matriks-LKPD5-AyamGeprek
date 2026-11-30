@@ -20,9 +20,9 @@ export default function ScamperExplorer({ onJumpToMatrixIdea }) {
   return (
     <section
       id="scamper"
-      className="scroll-mt-24 border-t border-[#E5DDD0] bg-[#F5EFE6]/60 py-12 sm:py-16"
+      className="scroll-mt-28 border-t border-[#E5DDD0] bg-[#F5EFE6]/60 py-10 sm:py-14 lg:scroll-mt-24 lg:py-16"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
         {/* Section Heading */}
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
@@ -33,7 +33,7 @@ export default function ScamperExplorer({ onJumpToMatrixIdea }) {
             <h2 className="font-display mt-1.5 text-2xl font-extrabold tracking-tight text-[#1C1917] sm:text-3xl">
               Eksplorasi 10 Ide SCAMPER
             </h2>
-            <p className="mt-1.5 max-w-2xl text-sm text-[#57534E]">
+            <p className="mt-1.5 max-w-2xl text-[13px] text-[#57534E] sm:text-sm">
               Hasil penggalian ide solusi digital agar Ibnu bisa mengecek stok dan
               memesan ayam geprek sebelum datang, dilihat dari sisi{' '}
               <strong className="text-[#1C1917]">Penjual</strong> dan{' '}
@@ -41,12 +41,12 @@ export default function ScamperExplorer({ onJumpToMatrixIdea }) {
             </p>
           </div>
 
-          {/* Interactive SCAMPER Letter Strip */}
-          <div className="flex flex-wrap items-center gap-1.5">
+          {/* Interactive SCAMPER Letter Strip (single horizontal swipe row on mobile) */}
+          <div className="no-scrollbar -mx-3.5 flex items-center gap-1.5 overflow-x-auto px-3.5 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
             <button
               type="button"
               onClick={() => setActiveCode('ALL')}
-              className={`rounded-xl px-3 py-1.5 text-xs font-bold transition ${
+              className={`shrink-0 rounded-xl px-3 py-1.5 text-xs font-bold transition ${
                 activeCode === 'ALL'
                   ? 'bg-[#1C1917] text-white shadow-xs'
                   : 'border border-[#E2D8C8] bg-white text-[#57534E] hover:bg-[#FAF6F0]'
@@ -63,7 +63,7 @@ export default function ScamperExplorer({ onJumpToMatrixIdea }) {
                   type="button"
                   onClick={() => setActiveCode(code)}
                   title={`${tech.name} (${tech.label})`}
-                  className={`inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 font-mono text-xs font-bold transition ${
+                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-2.5 py-1.5 font-mono text-xs font-bold transition ${
                     active ? 'shadow-xs ring-2 ring-offset-1' : 'bg-white hover:opacity-90'
                   }`}
                   style={

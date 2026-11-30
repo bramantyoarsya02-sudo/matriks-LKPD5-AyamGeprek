@@ -264,11 +264,11 @@ export default function App() {
         onSave={handleSaveIdea}
       />
 
-      {/* Toast Notification */}
+      {/* Toast Notification (centered bottom on phones, right-aligned on sm+) */}
       {toast && (
         <div
           role="status"
-          className="no-print fixed right-4 bottom-5 z-50 rounded-2xl border border-[#44403C] bg-[#1C1917] px-4 py-3 text-xs font-semibold text-[#FAF6F0] shadow-xl"
+          className="no-print fixed right-3.5 bottom-4 left-3.5 z-50 rounded-2xl border border-[#44403C] bg-[#1C1917] px-4 py-3 text-center text-xs font-semibold text-[#FAF6F0] shadow-xl sm:right-5 sm:bottom-5 sm:left-auto sm:text-left"
         >
           {toast}
         </div>

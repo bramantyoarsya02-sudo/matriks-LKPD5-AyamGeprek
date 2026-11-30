@@ -22,9 +22,9 @@ export default function ReflectionSection() {
     <>
       <section
         id="refleksi"
-        className="scroll-mt-24 border-t border-[#E5DDD0] bg-[#F5EFE6]/60 py-12 sm:py-16"
+        className="scroll-mt-28 border-t border-[#E5DDD0] bg-[#F5EFE6]/60 py-10 sm:py-14 lg:scroll-mt-24 lg:py-16"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
           {/* Heading */}
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
@@ -90,7 +90,7 @@ export default function ReflectionSection() {
               </span>
             </div>
 
-            <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-5">
+            <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-5 sm:gap-3">
               {DT_STEPS.map((step, idx) => {
                 const isDone = step.status === 'done';
                 const isCurrent = step.status === 'current';
@@ -98,6 +98,8 @@ export default function ReflectionSection() {
                   <div
                     key={step.name}
                     className={`rounded-2xl border p-3.5 transition ${
+                      idx === 4 ? 'col-span-2 sm:col-span-1' : ''
+                    } ${
                       isCurrent
                         ? 'border-[#D94826] bg-[#FEF2EE]'
                         : isDone

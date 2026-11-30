@@ -63,12 +63,12 @@ export default function IdeaModal({ isOpen, initialIdea, onClose, onSave }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1C1917]/55 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[#1C1917]/55 p-0 backdrop-blur-xs sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="idea-modal-title"
     >
-      <div className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-3xl border border-[#DFD5C6] bg-[#FAF6F0] p-6 shadow-2xl">
+      <div className="max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-t-3xl border border-[#DFD5C6] bg-[#FAF6F0] p-5 shadow-2xl sm:rounded-3xl sm:p-6">
         <div className="flex items-center justify-between gap-2 border-b border-[#E5DDD0] pb-4">
           <div>
             <p className="font-mono text-[10px] font-bold tracking-wider text-[#D94826] uppercase">
